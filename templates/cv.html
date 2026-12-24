@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} &middot; {{ config.title }}{% endblock title %}
+
+{% block content %}
+<header class="page-header">
+  <h1>{{ section.title }}</h1>
+</header>
+<article class="cv">
+  {{ section.content | safe }}
+</article>
+{% endblock content %}

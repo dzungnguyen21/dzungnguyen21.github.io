@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} &middot; {{ config.title }}{% endblock title %}
+
+{% block content %}
+<article class="post">
+  <header class="page-header">
+    <h1>{{ page.title }}</h1>
+    <p class="meta">{{ page.date | date(format="%B %d, %Y") }}</p>
+  </header>
+
+  {% if page.taxonomies.tags %}
+  <p class="tags">
+    {% for tag in page.taxonomies.tags %}
+    <a class="tag" href="{{ get_taxonomy_url(kind='tags', name=tag) }}">#{{ tag }}</a>
+    {% endfor %}
+  </p>
+  {% endif %}
+
+  <div class="content">
+    {{ page.content | safe }}
+  </div>
+
+  <p class="back"><a href="{{ get_url(path='@/blog/_index.md') }}">&larr; Back to blog</a></p>
+</article>
+{% endblock content %}

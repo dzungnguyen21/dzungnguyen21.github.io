@@ -1,0 +1,31 @@
+# ------------------------------------------------------------------
+#  Site configuration — edit these values to make the site yours.
+# ------------------------------------------------------------------
+
+base_url = "https://dzungnguyen21.github.io"
+title = "Ta Nguyen Dung — AI Researcher"
+description = "Online CV and research blog of Ta Nguyen Dung — AI researcher working on vision-language-action models, hallucination mitigation, and embodied AI."
+
+compile_sass = false
+minify_html = false
+generate_feeds = true
+
+taxonomies = [
+  { name = "tags" },
+]
+
+[markdown]
+smart_punctuation = true
+
+[markdown.highlighting]
+theme = "github-light"
+
+[extra]
+author = "Ta Nguyen Dung"
+role = "Junior Machine Learning Scientist"
+affiliation = "VinRobotics"
+location = "Hanoi, Vietnam"
+email = "tanguyendung2109@gmail.com"
+phone = "+84 39 225 6885"
+github = "https://github.com/dzungnguyen21"
+linkedin = "https://www.linkedin.com/in/yourusername"

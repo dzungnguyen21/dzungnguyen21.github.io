@@ -1,0 +1,8 @@
+# Generated site
+/public/
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp

@@ -1,0 +1,258 @@
+/* ==================================================================
+   Minimalist academic theme — serif type, generous whitespace,
+   a single restrained accent color.
+   ================================================================== */
+
+:root {
+  --bg: #fbfbf9;
+  --surface: #ffffff;
+  --text: #1f1f1f;
+  --muted: #5a5a5a;
+  --faint: #8a8a8a;
+  --accent: #1d4e89;      /* deep academic blue */
+  --accent-soft: #eaf0f7;
+  --border: #e3e1dc;
+  --code-bg: #f4f4f1;
+  --max-width: 46rem;     /* ~720px, comfortable reading measure */
+  --serif: "Source Serif 4", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ---- Header / nav ---- */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.nav-brand {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.25rem;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ---- Links ---- */
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---- Hero (home) ---- */
+.hero { padding: 3.5rem 0 2rem; }
+
+.hero h1 {
+  margin: 0 0 0.25rem;
+  font-size: 2.4rem;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.role {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 1.05rem;
+}
+
+.intro p { margin: 0 0 1rem; }
+
+.hero-links { margin-top: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+.btn {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  color: #fff;
+  background: var(--accent);
+  text-decoration: none;
+}
+.btn:hover { text-decoration: none; opacity: 0.9; }
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+}
+
+/* ---- Sections / headers ---- */
+main { padding-bottom: 3rem; }
+
+.page-header { margin: 2.5rem 0 1.5rem; }
+.page-header h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.9rem;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin: 2rem 0 0.75rem;
+  font-weight: 600;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+}
+
+h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; font-weight: 600; }
+
+.meta { color: var(--faint); font-family: var(--sans); font-size: 0.9rem; }
+
+/* ---- Post / blog lists ---- */
+.post-list { list-style: none; margin: 0; padding: 0; }
+.post-list li {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.post-list a { font-size: 1.1rem; font-weight: 600; }
+.date {
+  display: block;
+  color: var(--faint);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  margin-top: 0.15rem;
+}
+.excerpt { color: var(--muted); margin: 0.35rem 0 0; font-size: 0.95rem; }
+
+.latest { margin-top: 1.5rem; }
+
+/* ---- Tags ---- */
+.tags { margin: 0 0 1.5rem; }
+.tag {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 3px;
+  padding: 0.1rem 0.5rem;
+  margin-right: 0.4rem;
+}
+.tag:hover { text-decoration: none; opacity: 0.85; }
+
+.tag-cloud { list-style: none; padding: 0; }
+.tag-cloud li { display: inline-block; margin: 0.25rem 0.4rem 0.25rem 0; }
+
+/* ---- Article content ---- */
+.content p { margin: 0 0 1.1rem; }
+.content a { text-decoration: underline; }
+
+blockquote {
+  margin: 1.25rem 0;
+  padding: 0.25rem 1.25rem;
+  border-left: 3px solid var(--border);
+  color: var(--muted);
+  font-style: italic;
+}
+
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+
+pre code { background: none; padding: 0; }
+
+img { max-width: 100%; height: auto; }
+
+.back { margin-top: 2.5rem; font-family: var(--sans); font-size: 0.9rem; }
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+}
+
+/* ---- Footer ---- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  padding-bottom: 2rem;
+  color: var(--faint);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.site-footer p { margin: 0; }
+.footer-links { display: flex; gap: 1rem; }
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.9rem; }
+  .page-header h1 { font-size: 1.6rem; }
+  .nav { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---- Print (nice for a CV) ---- */
+@media print {
+  .site-header, .site-footer, .back, .pagination { display: none; }
+  body { background: #fff; color: #000; }
+  a { color: #000; }
+}
