@@ -6,7 +6,7 @@
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
   <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
   <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
-  {% if config.generate_feed %}
+  {% if config.generate_feeds %}
   <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml') }}">
   {% endif %}
 </head>
@@ -25,12 +25,14 @@
     {% block content %}{% endblock content %}
   </main>
 
-  <footer class="site-footer container">
-    <p>&copy; {{ now() | date(format="%Y") }} {{ config.extra.author }} &middot; {{ config.extra.role }}</p>
+  <footer class="site-footer">
+    <div class="container">
+    <p>&copy; {{ now() | date(format="%Y") }} {{ config.extra.author }}</p>
     <div class="footer-links">
       {% if config.extra.email %}<a href="mailto:{{ config.extra.email }}">Email</a>{% endif %}
       {% if config.extra.github %}<a href="{{ config.extra.github }}">GitHub</a>{% endif %}
       {% if config.extra.linkedin %}<a href="{{ config.extra.linkedin }}">LinkedIn</a>{% endif %}
+    </div>
     </div>
   </footer>
 </body>

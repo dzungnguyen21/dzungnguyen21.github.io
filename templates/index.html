@@ -1,16 +1,65 @@
 {% extends "base.html" %}
 
 {% block content %}
+{% if config.extra.christmas %}
+<div class="xmas-lights" aria-hidden="true">
+  <svg width="2560" height="34">
+    {% for n in range(end=32) %}
+    <path d="M{{ n * 80 }} 0q40 22 80 0" fill="none" stroke="#14211b" stroke-width="1.5"/>
+    <ellipse class="bulb" cx="{{ n * 80 + 20 }}" cy="16" rx="4.5" ry="7" fill="#c23b22"/>
+    <ellipse class="bulb" cx="{{ n * 80 + 58 }}" cy="16" rx="4.5" ry="7" fill="{% if n % 2 == 0 %}#e5a81c{% else %}#08804f{% endif %}"/>
+    {% endfor %}
+  </svg>
+</div>
+<div class="snow" aria-hidden="true">
+  {% for n in range(end=36) %}<i style="--x:{{ (n * 37 + 5) % 100 }}%;--s:{{ 4 + n % 5 }}px;--t:{{ 9 + (n * 5) % 8 }}s;--d:-{{ (n * 7) % 17 }}s"></i>{% endfor %}
+</div>
+{% endif %}
 <section class="hero">
-  <h1>{{ config.extra.author }}</h1>
-  <p class="role">{{ config.extra.role }}{% if config.extra.affiliation %} &middot; {{ config.extra.affiliation }}{% endif %}</p>
-  <div class="intro">
-    {{ section.content | safe }}
+  <div>
+    <h1 class="xmas-name">{% if config.extra.christmas %}<svg class="xmas-hat" viewBox="0 0 60 44" aria-hidden="true"><path d="M8 34C12 14 26 3 40 7c8 2 12 9 13 17l-8-5c1 5 2 10 3 15z" fill="#c23b22"/><rect x="3" y="31" width="50" height="11" rx="5.5" fill="#fff" stroke="#b9cac0" stroke-width="1.5"/><circle cx="53" cy="25" r="5.5" fill="#fff" stroke="#b9cac0" stroke-width="1.5"/></svg>{% endif %}{{ config.extra.author }}</h1>
+    <p class="role">{{ config.extra.role }}{% if config.extra.affiliation %}, {{ config.extra.affiliation }}{% endif %}</p>
+    <div class="intro">
+      {{ section.content | safe }}
+    </div>
+    <div class="hero-links">
+      <a class="btn" href="{{ get_url(path='@/cv/_index.md') }}">View CV</a>
+      <a class="btn btn-outline" href="{{ get_url(path='@/blog/_index.md') }}">Research blog</a>
+    </div>
   </div>
-  <div class="hero-links">
-    <a class="btn" href="{{ get_url(path='@/cv/_index.md') }}">View CV</a>
-    <a class="btn btn-outline" href="{{ get_url(path='@/blog/_index.md') }}">Research blog</a>
-  </div>
+
+  <figure class="scene">
+    <svg viewBox="0 0 440 380" role="img" aria-label="A robot gripper reaches for a cup on a table. The cup is boxed and labelled present; an empty dashed box beside it is labelled fork, absent.">
+      <!-- table -->
+      <rect class="s-shape" y="306" width="440" height="74"/>
+      <path class="s-line" d="M0 306H440"/>
+      <!-- arm and gripper -->
+      <path d="M-10 62 L92 40 L136 104" fill="none" stroke="var(--shape)" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle class="s-dark" cx="92" cy="40" r="8"/>
+      <rect class="s-shape" x="123" y="104" width="26" height="28"/>
+      <circle class="s-dark" cx="136" cy="104" r="8"/>
+      <rect class="s-dark" x="90" y="130" width="92" height="14" rx="3"/>
+      <path class="s-dark" d="M90 140h12v42l8 12h-12l-8-10zM182 140h-12v42l-8 12h12l8-10z"/>
+      {% if config.extra.christmas %}
+      <!-- bauble held by the gripper -->
+      <path class="s-line" d="M136 144v10"/>
+      <rect x="131" y="153" width="10" height="7" fill="#e5a81c"/>
+      <circle cx="136" cy="175" r="16" fill="#c23b22"/>
+      <path d="M121 171q15 8 30 0" fill="none" stroke="#fff" stroke-width="3"/>
+      {% endif %}
+      <!-- cup -->
+      <path class="s-line" d="M169 244h12a15 15 0 0 1 0 34h-15"/>
+      <path class="s-cup" d="M100 226h72l-7 79h-58z"/>
+      <!-- detections -->
+      <rect class="s-present" x="82" y="212" width="128" height="106"/>
+      <rect class="s-present-tag" x="80.5" y="318" width="112" height="26"/>
+      <text x="90" y="336">cup: present</text>
+      <rect class="s-absent" x="262" y="212" width="128" height="106"/>
+      <rect class="s-absent-tag" x="260.5" y="318" width="106" height="26"/>
+      <text x="270" y="336">fork: absent</text>
+    </svg>
+    <figcaption>Checking that an object is really there before describing it. <a href="{{ get_url(path='@/blog/object-presence-verification.md') }}">Read about object-presence verification</a></figcaption>
+  </figure>
 </section>
 
 {% set blog = get_section(path="blog/_index.md") %}
@@ -21,14 +70,14 @@
     {% for page in blog.pages %}
     {% if loop.index <= 5 %}
     <li>
+      <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%b %d, %Y") }}</time>
       <a href="{{ page.permalink }}">{{ page.title }}</a>
-      <span class="date">{{ page.date | date(format="%b %d, %Y") }}</span>
       {% if page.description %}<p class="excerpt">{{ page.description }}</p>{% endif %}
     </li>
     {% endif %}
     {% endfor %}
   </ul>
-  <p><a href="{{ get_url(path='@/blog/_index.md') }}">All posts &rarr;</a></p>
+  <p class="more"><a href="{{ get_url(path='@/blog/_index.md') }}">All posts</a></p>
 </section>
 {% endif %}
 {% endblock content %}

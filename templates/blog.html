@@ -11,8 +11,8 @@
 <ul class="post-list">
   {% for page in paginator.pages %}
   <li>
+    <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%b %d, %Y") }}</time>
     <a href="{{ page.permalink }}">{{ page.title }}</a>
-    <span class="date">{{ page.date | date(format="%b %d, %Y") }}</span>
     {% if page.description %}<p class="excerpt">{{ page.description }}</p>{% endif %}
   </li>
   {% endfor %}

@@ -21,6 +21,7 @@ smart_punctuation = true
 theme = "github-light"
 
 [extra]
+christmas = true  # snow, lights and hat on the homepage; set to false after the holidays
 author = "Ta Nguyen Dung"
 role = "Junior Machine Learning Scientist"
 affiliation = "VinRobotics"

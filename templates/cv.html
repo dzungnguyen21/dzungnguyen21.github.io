@@ -6,7 +6,16 @@
 <header class="page-header">
   <h1>{{ section.title }}</h1>
 </header>
-<article class="cv">
-  {{ section.content | safe }}
-</article>
+<div class="cv-layout">
+  <nav class="cv-toc" aria-label="CV sections">
+    <ul>
+      {% for h in section.toc %}<li><a href="{{ h.permalink }}">{{ h.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <article class="cv">
+    {# dates are styled separately, so drop the dash that precedes them #}
+    {{ section.content | replace(from=" — <em>", to=" <em>") | safe }}
+  </article>
+</div>
 {% endblock content %}

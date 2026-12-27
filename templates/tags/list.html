@@ -8,7 +8,7 @@
 </header>
 <ul class="tag-cloud">
   {% for term in terms %}
-  <li><a class="tag" href="{{ term.permalink }}">#{{ term.name }}</a> <span class="date">{{ term.pages | length }}</span></li>
+  <li><a class="tag" href="{{ term.permalink }}">#{{ term.name }}</a> <span class="count">{{ term.pages | length }}</span></li>
   {% endfor %}
 </ul>
 {% endblock content %}
